@@ -21,7 +21,9 @@ inverter port  A/B  <-RS485->  reads the pack   sends limits  <-CAN->  battery/B
 | Discharge at 100 / 300 / 700 W, charge at 100 W | Works (v0.1.1) |
 | Pack switched off: bridge goes silent, inverter faults | Works (v0.1.1); the Sofar took about a minute |
 | Inverter refuses to discharge at a 0 A limit | Seen once at 100 W (v0.1.1) |
-| **v0.2.0 on real hardware** | **Not yet**: unit tests, simulation and capture replay only |
+| **v0.2.0 basic run**: safety checks pass, inverter link on, discharge at 300 W for 6 minutes, no faults or false alarms | **Works** (28 Dec 2026) |
+| v0.2.0 charging, and its safety blocks triggered on real hardware | **Not tested** (unit tests, simulation and capture replay only) |
+| Control page on the bridge (v0.2.1) | **Not tested** on hardware |
 | Full charge to 100 %, discharge to the low cut-off | **Not tested** |
 | Above 700 W, or limits cut under heavy load | **Not tested** |
 | RS485, CAN or bridge power lost while running | **Not tested** |
@@ -53,6 +55,7 @@ After a bad reading, 10 s of good data are needed. After 15 s without trusted da
 - **Allow charge** and **Allow discharge** start **off** on a new install.
 - Unsafe settings are refused when you build, and capped again in the firmware.
 - It does not need Home Assistant or Wi-Fi to run, and does not reboot when they are down.
+- A password-protected [control page](#without-home-assistant) on the bridge still has both **Allow** switches.
 
 The voltage and temperature defaults are cautious values for LiFePO4, not GivEnergy figures. Check them against your pack's documentation.
 
@@ -113,6 +116,21 @@ The newer **HYD-EP** has a different connector. Follow its own manual.
 1. Everything off. Connect DC through the fuse and isolator, and **check polarity with a meter** before closing it.
 2. Bridge on, pack on, inverter on. The current should stay near 0 A.
 3. Turn on **Allow discharge** and test at low power, then **Allow charge**. Watch the first full charge.
+
+## Without Home Assistant
+
+The bridge serves its own page with both **Allow** switches, the safety state and all readings. It is stored on the board, so it needs no internet. Sign in as `admin` with `battery_bridge_web_password`.
+
+| Situation | Address |
+| --- | --- |
+| Normal, or only Home Assistant is down | `http://givenergy-battery-bridge.local` or the board's IP address |
+| Router or Wi-Fi is down | Wait a minute or two, join the Wi-Fi `GivEnergy-Battery-Bridge`, open `http://192.168.4.1` |
+
+Turning both switches off tells the inverter to stop using the battery. The page **cannot start** a charge or discharge: that is up to the inverter. A Sofar in Passive mode waits for commands from Home Assistant, so for running without it choose **Self-use** (needs the CT clamp) or **Time-of-use** on the inverter's display.
+
+The page uses plain HTTP. Keep it on your home network and never forward a port to it. To leave it out, delete the `web_server:` block and the `web_server:` lines under the entities.
+
+`captive_portal` is left out on purpose: it would replace this page on the fallback Wi-Fi.
 
 ## Troubleshooting
 

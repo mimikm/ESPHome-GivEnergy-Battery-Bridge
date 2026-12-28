@@ -1,8 +1,20 @@
 # Changelog
 
+## 0.2.1
+
+### Added
+- Password-protected control page on the bridge, with both Allow switches and the readings. Works without Home Assistant, the router or the internet. Not yet tried on hardware.
+
+### Changed
+- `captive_portal` removed, because it would hide the control page on the fallback Wi-Fi.
+- New secret: `battery_bridge_web_password`.
+
+### Tested
+- 0.2.0 on a GivEnergy 5.2 kWh pack and a Sofar HYD-ES: safety checks passed, inverter link up, 300 W discharge, no faults.
+
 ## 0.2.0
 
-First version under the name ESPHome GivEnergy Battery Bridge. **Not yet run on real hardware.**
+First version under the name ESPHome GivEnergy Battery Bridge.
 
 ### Added
 - Safety checks before any limit above 0 A is sent: believable cell voltages, SOC, current and temperatures; cells that add up to the pack voltage; 16 cells; a ticking pack clock.
