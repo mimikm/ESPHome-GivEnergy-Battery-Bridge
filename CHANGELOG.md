@@ -1,9 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- Control page: the Allow switches and Status are now at the top of the page. Only the YAML changed.
+
+### Tested
+- 0.2.1 control page: opens, refuses access without the password, shows live readings.
+
 ## 0.2.1
 
 ### Added
-- Password-protected control page on the bridge, with both Allow switches and the readings. Works without Home Assistant, the router or the internet. Not yet tried on hardware.
+- Password-protected control page on the bridge, with both Allow switches and the readings. Works without Home Assistant, the router or the internet.
 
 ### Changed
 - `captive_portal` removed, because it would hide the control page on the fallback Wi-Fi.

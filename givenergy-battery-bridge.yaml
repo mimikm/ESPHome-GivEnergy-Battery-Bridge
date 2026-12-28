@@ -65,10 +65,10 @@ web_server:
   sorting_groups:
     - id: grp_control
       name: "Control"
-      sorting_weight: 1
+      sorting_weight: -3       # below 0 = above the built-in groups
     - id: grp_status
       name: "Status"
-      sorting_weight: 2
+      sorting_weight: -2
 
 external_components:
   - source:

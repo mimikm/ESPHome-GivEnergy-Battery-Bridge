@@ -28,7 +28,8 @@ inverter port  A/B  <-RS485->  reads the pack   sends limits  <-CAN->  battery/B
 | CAN unplugged while discharging at 100 W | **Works**, but the Sofar **carries on for about a minute** before it faults and stops. Clears and resumes when plugged back in |
 | Bridge power lost while discharging at 100 W | **Works**, with the same delay of about a minute. The bridge starts again by itself and the fault clears |
 | The other safety blocks (implausible readings, frozen pack clock, second pack, unknown alarms) | **Not triggered on hardware** (unit tests, simulation and capture replay only) |
-| Control page on the bridge (v0.2.1) | **Not tested** on hardware |
+| Control page on the bridge (v0.2.1): opens, asks for the password, shows live readings | **Works** (28 Dec 2026) |
+| Control page: using the switches, and running with Home Assistant or the router down | **Not tested** |
 | Full charge to 100 %, discharge to the low cut-off | **Not tested** |
 | Above 700 W, or limits cut / comms lost above 100 W | **Not tested** |
 | Long-term use, other packs, other inverters | **Not tested** |
