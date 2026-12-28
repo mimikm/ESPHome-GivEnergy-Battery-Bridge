@@ -23,15 +23,15 @@ inverter port  A/B  <-RS485->  reads the pack   sends limits  <-CAN->  battery/B
 | Inverter refuses to discharge at a 0 A limit | Seen once at 100 W (v0.1.1) |
 | **v0.2.0 basic run**: safety checks pass, inverter link on, discharge at 300 W for 6 minutes, no faults or false alarms | **Works** (28 Dec 2026) |
 | v0.2.0 charge at 100 W | **Works** (28 Dec 2026) |
-| **Allow charge** / **Allow discharge** turned off while running at 100 W | **Works**: down to about 0 A / idle draw within 10 seconds, resumes when turned back on |
+| **Allow charge** / **Allow discharge** turned off while running at 100 W, and **Allow discharge** at 700 W | **Works**: down to about 0 A / idle draw within 10 seconds, resumes when turned back on |
 | Pack RS485 unplugged while discharging at 100 W (about 30 seconds) | **Works**: limits go to 0 A, CAN goes silent, inverter drops to about idle, limits ramp back up afterwards |
 | CAN unplugged while discharging at 100 W | **Works**, but the Sofar **carries on for about a minute** before it faults and stops. Clears and resumes when plugged back in |
 | Bridge power lost while discharging at 100 W | **Works**, with the same delay of about a minute. The bridge starts again by itself and the fault clears |
 | The other safety blocks (implausible readings, frozen pack clock, second pack, unknown alarms) | **Not triggered on hardware** (unit tests, simulation and capture replay only) |
-| Control page on the bridge (v0.2.1): opens, asks for the password, shows live readings | **Works** (28 Dec 2026) |
-| Control page: using the switches, and running with Home Assistant or the router down | **Not tested** |
+| Control page on the bridge (v0.2.1): opens, asks for the password, shows live readings, **Allow discharge** switch stops and restarts a 700 W discharge | **Works** (28 Dec 2026) |
+| Control page with Home Assistant or the router down | **Not tested** |
 | Full charge to 100 %, discharge to the low cut-off | **Not tested** |
-| Above 700 W, or limits cut / comms lost above 100 W | **Not tested** |
+| Above 700 W, or comms lost above 100 W | **Not tested** |
 | Long-term use, other packs, other inverters | **Not tested** |
 
 **One pack only.** Packs in parallel are detected and blocked.

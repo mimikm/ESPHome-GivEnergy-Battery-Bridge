@@ -6,7 +6,7 @@
 - Control page: the Allow switches and Status are now at the top of the page. Only the YAML changed.
 
 ### Tested
-- 0.2.1 control page: opens, refuses access without the password, shows live readings.
+- 0.2.1 control page: opens, refuses access without the password, shows live readings. Its Allow discharge switch stopped a 700 W discharge in about 7 seconds, and it resumed when turned back on.
 
 ## 0.2.1
 
