@@ -11,6 +11,7 @@
 
 ### Tested
 - 0.2.0 on a GivEnergy 5.2 kWh pack and a Sofar HYD-ES: safety checks passed, inverter link up, 300 W discharge, no faults.
+- 0.2.0 at 100 W: charging, both Allow switches, and pack RS485, CAN and bridge power lost while running. All stopped and recovered as intended. After losing CAN or bridge power the Sofar carries on for about a minute before it stops.
 
 ## 0.2.0
 
