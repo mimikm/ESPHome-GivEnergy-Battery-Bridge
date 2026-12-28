@@ -91,7 +91,9 @@ Use the **CAN/485m** socket. It takes a small **4P4C** plug (telephone handset s
 
 With the gold contacts facing you and the cable pointing down, pin 1 is on the left by the usual convention. Check it with a meter. The HYD-ES has no terminating resistor of its own that we could measure, so the 120 Ω jumper is essential.
 
-Settings: battery type **PYLON**, the pack's capacity in Ah, and charge/discharge current no higher than the bridge's limits. 
+Settings: battery type **PYLON**, the pack's capacity in Ah, and charge/discharge current no higher than the bridge's limits.
+
+The newer **HYD-EP** has a different connector. Follow its own manual.
 
 #### Controlling the Sofar from Home Assistant
 
@@ -101,8 +103,6 @@ The bridge only passes battery data and limits. To start and stop charging, use 
 - inverter state, faults, and battery and grid readings
 
 Set **Energy Storage Mode** to **Passive** on the inverter's display first, or it ignores the commands. All the charge and discharge tests above were done this way. HYD-ES support in the integration is still **beta**. The bridge works without it if the inverter runs in its own Self-use or Time-of-use mode.
-
-The newer **HYD-EP** has a different connector. Follow its own manual.
 
 ## Install
 
