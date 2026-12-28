@@ -1,0 +1,257 @@
+# GivEnergy LV battery -> inverters that speak Pylontech LV CAN
+# Board: Waveshare ESP32-S3-RS485-CAN
+#   RS485 (isolated) A+/B-  -> GivEnergy pack INVERTER port (the 2 comms wires)
+#   CAN   (isolated) H/L    -> inverter battery/BMS port, with a 120 ohm resistor
+#
+# EXPERIMENTAL. Read the safety section of README.md first.
+# As supplied this only READS the battery: nothing is sent to an inverter until
+# canbus_id is uncommented AND Allow charge / Allow discharge are switched on.
+
+substitutions:
+  name: givenergy-battery-bridge
+  friendly_name: GivEnergy Battery Bridge
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  project:
+    name: mimikm.givenergy-battery-bridge
+    version: "0.2.0"
+
+esp32:
+  variant: esp32s3
+  board: esp32-s3-devkitc-1
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+logger:
+  level: DEBUG
+  hardware_uart: USB_SERIAL_JTAG
+
+# The battery link must not depend on Home Assistant or Wi-Fi: by default ESPHome
+# reboots after 15 minutes without either. Keep both at 0s.
+api:
+  reboot_timeout: 0s
+  encryption:
+    key: !secret battery_bridge_api_key
+
+ota:
+  - platform: esphome
+    password: !secret battery_bridge_ota_password
+
+wifi:
+  reboot_timeout: 0s
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "GivEnergy-Battery-Bridge"
+    password: !secret battery_bridge_ap_password
+
+captive_portal:
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [givenergy_bms]
+
+uart:
+  id: bms_uart
+  tx_pin: GPIO17
+  rx_pin: GPIO18
+  baud_rate: 9600
+  data_bits: 8
+  parity: NONE
+  stop_bits: 1
+
+canbus:
+  - platform: esp32_can
+    id: inverter_can
+    tx_pin: GPIO15
+    rx_pin: GPIO16
+    can_id: 0x351
+    bit_rate: 500kbps
+
+givenergy_bms:
+  id: bms
+  uart_id: bms_uart
+  flow_control_pin: GPIO21    # RS485 direction pin of the Waveshare board
+  # Uncomment once the bench test in README.md passes and the inverter is wired:
+  # canbus_id: inverter_can
+  update_interval: 5s
+  soc_source: inverter        # inverter = HR21 (what GivEnergy shows), bms = BMS's own SOC
+  limits:                     # start low; the pack's own limits are always obeyed too
+    max_charge_current: 25A
+    max_discharge_current: 25A
+    charge_voltage_per_cell: 3.45V   # 55.2 V for the pack
+    discharge_voltage_per_cell: 3.00V  # 48.0 V
+    charge_taper_start: 3400mV
+    charge_stop: 3550mV
+    charge_resume: 3380mV
+    discharge_taper_start: 3100mV
+    discharge_stop: 2950mV
+    discharge_resume: 3150mV
+    charge_min_temperature: 2°C
+    charge_full_temperature: 10°C
+    charge_max_temperature: 45°C
+    discharge_min_temperature: -10°C
+    discharge_max_temperature: 55°C
+    force_charge_on_empty: false
+
+sensor:
+  - platform: givenergy_bms
+    givenergy_bms_id: bms
+    voltage:
+      name: "Voltage"
+    current:
+      name: "Current"
+    power:
+      name: "Power"
+    state_of_charge:
+      name: "State of charge"
+    bms_state_of_charge:
+      name: "BMS state of charge"
+    state_of_health:
+      name: "State of health"
+    temperature:
+      name: "Temperature"
+    temperature_max:
+      name: "Temperature max"
+    temperature_min:
+      name: "Temperature min"
+    cell_voltage_max:
+      name: "Cell voltage max"
+    cell_voltage_min:
+      name: "Cell voltage min"
+    cell_voltage_delta:
+      name: "Cell voltage delta"
+    full_capacity:
+      name: "Full capacity"
+    design_capacity:
+      name: "Design capacity"
+    remaining_capacity:
+      name: "Remaining capacity"
+    cycles:
+      name: "Cycles"
+    charge_current_limit:
+      name: "Charge current limit"
+    discharge_current_limit:
+      name: "Discharge current limit"
+    charge_voltage_limit:
+      name: "Charge voltage limit"
+    discharge_voltage_limit:
+      name: "Discharge voltage limit"
+    pack_current_limit:
+      name: "Pack current limit (HR25)"
+    pack_charge_limit:
+      name: "Pack charge limit (HR26)"
+    pack_discharge_limit:
+      name: "Pack discharge limit (HR27)"
+    status_bits:
+      name: "Status bits (HR19)"
+    alarm_bits:
+      name: "Alarm bits (HR20)"
+    poll_timeouts:
+      name: "Poll timeouts"
+    sensor_temperature_1:
+      name: "Sensor temperature 1"
+    sensor_temperature_2:
+      name: "Sensor temperature 2"
+    sensor_temperature_3:
+      name: "Sensor temperature 3"
+    sensor_temperature_4:
+      name: "Sensor temperature 4"
+    sensor_temperature_5:
+      name: "Board temperature"
+    cell_voltage_01:
+      name: "Cell 01"
+    cell_voltage_02:
+      name: "Cell 02"
+    cell_voltage_03:
+      name: "Cell 03"
+    cell_voltage_04:
+      name: "Cell 04"
+    cell_voltage_05:
+      name: "Cell 05"
+    cell_voltage_06:
+      name: "Cell 06"
+    cell_voltage_07:
+      name: "Cell 07"
+    cell_voltage_08:
+      name: "Cell 08"
+    cell_voltage_09:
+      name: "Cell 09"
+    cell_voltage_10:
+      name: "Cell 10"
+    cell_voltage_11:
+      name: "Cell 11"
+    cell_voltage_12:
+      name: "Cell 12"
+    cell_voltage_13:
+      name: "Cell 13"
+    cell_voltage_14:
+      name: "Cell 14"
+    cell_voltage_15:
+      name: "Cell 15"
+    cell_voltage_16:
+      name: "Cell 16"
+
+binary_sensor:
+  - platform: givenergy_bms
+    givenergy_bms_id: bms
+    online:
+      name: "Pack online"
+    charge_ready:
+      name: "Charge ready"
+    discharge_ready:
+      name: "Discharge ready"
+    charging:
+      name: "Charging"
+    charge_enabled:
+      name: "Charge enabled (sent to inverter)"
+    discharge_enabled:
+      name: "Discharge enabled (sent to inverter)"
+    force_charge:
+      name: "Force charge request"
+    alarm_full:
+      name: "Alarm full"
+    alarm_empty:
+      name: "Alarm empty"
+    alarm_overcurrent:
+      name: "Alarm over-current"
+    alarm_temperature:
+      name: "Alarm temperature"
+    can_active:
+      name: "CAN output active"
+    inverter_link:
+      name: "Inverter link"          # the inverter acknowledges our CAN messages
+    safety_block:
+      name: "Safety block"           # a check failed: limits held at 0 A
+    limit_exceeded:
+      name: "Inverter over limit"    # the inverter ignores the limits it was sent
+    inverter_heartbeat:
+      name: "Inverter heartbeat"
+
+text_sensor:
+  - platform: givenergy_bms
+    givenergy_bms_id: bms
+    serial_number:
+      name: "Serial number"
+    firmware:
+      name: "BMS firmware"
+    charge_state:
+      name: "Charge state"
+    discharge_state:
+      name: "Discharge state"
+    safety_state:
+      name: "Safety state"
+
+# Both start OFF on a new install and keep their last state after a reboot.
+switch:
+  - platform: givenergy_bms
+    givenergy_bms_id: bms
+    allow_charge:
+      name: "Allow charge"
+    allow_discharge:
+      name: "Allow discharge"

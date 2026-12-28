@@ -1,0 +1,7 @@
+secrets.yaml
+.esphome/
+__pycache__/
+build-test-*.yaml
+tests/test_proto
+*.gbcap
+*.log
