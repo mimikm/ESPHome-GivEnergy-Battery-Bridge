@@ -91,7 +91,7 @@ Use the **CAN/485m** socket. It takes a small **4P4C** plug (telephone handset s
 
 With the gold contacts facing you and the cable pointing down, pin 1 is on the left by the usual convention. Check it with a meter. The HYD-ES has no terminating resistor of its own that we could measure, so the 120 Ω jumper is essential.
 
-Settings: battery type **PYLON**, the pack's capacity in Ah, and charge/discharge current no higher than the bridge's limits.
+Settings: battery type **PYLON**, and charge/discharge current no higher than the bridge's limits. The display may not let you type a capacity with PYLON: it comes from the Pylontech model you pick. All tests above were done with it showing 50 Ah.
 
 The newer **HYD-EP** has a different connector. Follow its own manual.
 
