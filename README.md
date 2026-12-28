@@ -91,7 +91,16 @@ Use the **CAN/485m** socket. It takes a small **4P4C** plug (telephone handset s
 
 With the gold contacts facing you and the cable pointing down, pin 1 is on the left by the usual convention. Check it with a meter. The HYD-ES has no terminating resistor of its own that we could measure, so the 120 Ω jumper is essential.
 
-Settings: battery type **PYLON**, the pack's capacity in Ah, and charge/discharge current no higher than the bridge's limits. To control it over Modbus, set **Energy Storage Mode** to **Passive** on its display.
+Settings: battery type **PYLON**, the pack's capacity in Ah, and charge/discharge current no higher than the bridge's limits. 
+
+#### Controlling the Sofar from Home Assistant
+
+The bridge only passes battery data and limits. To start and stop charging, use **[HA-Sofar-Modbus](https://github.com/mimikm/HA-Sofar-Modbus)**, a Home Assistant integration by the same author. It is a separate connection to the inverter (RS485 through a Modbus IP gateway) and gives you:
+
+- **Battery action**: Auto, Force charge, Force discharge or Pause battery, with a power setting
+- inverter state, faults, and battery and grid readings
+
+Set **Energy Storage Mode** to **Passive** on the inverter's display first, or it ignores the commands. All the charge and discharge tests above were done this way. HYD-ES support in the integration is still **beta**. The bridge works without it if the inverter runs in its own Self-use or Time-of-use mode.
 
 The newer **HYD-EP** has a different connector. Follow its own manual.
 
@@ -133,7 +142,7 @@ The bridge serves its own page with both **Allow** switches, the safety state an
 | Normal, or only Home Assistant is down | `http://givenergy-battery-bridge.local` or the board's IP address |
 | Router or Wi-Fi is down | Wait a minute or two, join the Wi-Fi `GivEnergy-Battery-Bridge`, open `http://192.168.4.1` |
 
-Turning both switches off tells the inverter to stop using the battery. The page **cannot start** a charge or discharge: that is up to the inverter. A Sofar in Passive mode waits for commands from Home Assistant, so for running without it choose **Self-use** (needs the CT clamp) or **Time-of-use** on the inverter's display.
+Turning both switches off tells the inverter to stop using the battery. The page **cannot start** a charge or discharge: that is up to the inverter. A Sofar in Passive mode waits for commands from Home Assistant (see [HA-Sofar-Modbus](#controlling-the-sofar-from-home-assistant)), so for running without it choose **Self-use** (needs the CT clamp) or **Time-of-use** on the inverter's display.
 
 The page uses plain HTTP. Keep it on your home network and never forward a port to it. To leave it out, delete the `web_server:` block and the `web_server:` lines under the entities.
 
