@@ -30,8 +30,11 @@ inverter port  A/B  <-RS485->  reads the pack   sends limits  <-CAN->  battery/B
 | The other safety blocks (implausible readings, frozen pack clock, second pack, unknown alarms) | **Not triggered on hardware** (unit tests, simulation and capture replay only) |
 | Control page on the bridge (v0.2.1): opens, asks for the password, shows live readings, **Allow discharge** switch stops and restarts a 700 W discharge | **Works** (28 Dec 2026) |
 | Control page with Home Assistant or the router down | **Not tested** |
-| Full charge to 100 %, discharge to the low cut-off | **Not tested** |
-| Above 700 W, or comms lost above 100 W | **Not tested** |
+| Discharge at 1000 W (about 13 minutes), charge at 1000 and 1200 W | **Works** (28-29 Dec 2026) |
+| **Full charge** from 76 to 100 % at 1000-1200 W | **Works** (29 Dec 2026). The bridge's limit began to fall at 3.40 V, the inverter eased from 22.5 A to 9 A by itself, then stopped when the pack reported 100 %. Highest cell 3.446 V, highest pack voltage 54.78 V, no alarms |
+| The bridge's own full-charge stops (0 A at 3.55 V per cell, or the pack's "full" alarm) | **Not reached on hardware**: the inverter stopped first |
+| Discharge to the low cut-off | **Not tested** |
+| Above 1200 W, the 25 A limit reached under load, or comms lost above 100 W | **Not tested** |
 | Long-term use, other packs, other inverters | **Not tested** |
 
 **One pack only.** Packs in parallel are detected and blocked.

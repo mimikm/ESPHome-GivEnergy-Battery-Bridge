@@ -7,6 +7,7 @@
 
 ### Tested
 - 0.2.1 control page: opens, refuses access without the password, shows live readings. Its Allow discharge switch stopped a 700 W discharge in about 7 seconds, and it resumed when turned back on.
+- Discharge at 1000 W, and a full charge to 100 % at 1000-1200 W. The limit tapered from 3.40 V per cell and the Sofar stopped by itself at 100 %, with the highest cell at 3.446 V.
 
 ## 0.2.1
 
